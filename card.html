@@ -1,0 +1,291 @@
+
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>カード | キブントリップ</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="card-animation.css">
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">キブントリップ</a>
+
+    <nav class="site-nav" aria-label="ページ案内">
+      <a href="index.html">ホーム</a>
+      <a href="map.html">地図</a>
+      <a href="card.html" aria-current="page">カード</a>
+      <a href="about.html">このサイトについて</a>
+    </nav>
+  </div>
+</header>
+
+<main class="site-main card-page">
+
+  <div class="page-head">
+    <p class="page-label">カードで探す</p>
+    <h1>今日は、どこへ行こう。</h1>
+
+    <p class="lead">
+      いつもと少し違う場所を、カードで見つけよう。
+    </p>
+  </div>
+
+  <div class="card-stage" id="stage" data-state="ready">
+
+    <!-- カード：パックの出口から上に出る -->
+
+    <article class="reveal-card"
+             id="revealCard"
+             data-side="back"
+             aria-hidden="true">
+
+      <div class="card-front">
+
+        <div class="place-photo">
+
+          <img id="spot-photo" alt="" hidden>
+
+          <span id="spot-icon" class="place-icon">🌳</span>
+
+          <small id="photo-note">
+            写真は後から追加
+          </small>
+
+        </div>
+
+        <div class="place-info">
+
+          <div class="place-meta">
+            <span id="spot-area"></span>
+            <span id="spot-category"></span>
+          </div>
+
+          <h2 id="spot-name"></h2>
+
+          <p id="spot-description"></p>
+
+          <div class="mission">
+            <strong>今日の小さなミッション</strong>
+            <p id="spot-mission"></p>
+          </div>
+
+          <a id="spot-map"
+             class="result-map"
+             href="map.html"
+             tabindex="-1">
+            地図で場所を見る <span>→</span>
+          </a>
+
+        </div>
+      </div>
+
+      <div class="card-back">
+        <small>キブントリップ</small>
+        <span>✳</span>
+        <strong>次の行き先へ。</strong>
+      </div>
+
+    </article>
+
+    
+<!-- 金属カードパック -->
+
+<div class="booster idle" id="pack" style="--pull:0">
+
+  <!-- パックの開口部 -->
+  <div class="pack-mouth"></div>
+
+  <!-- 包装本体 -->
+  <div class="pack-face">
+
+    <!-- 両側の圧着部分 -->
+    <div class="foil-side foil-left"></div>
+    <div class="foil-side foil-right"></div>
+
+    <!-- 包装フィルムの折り目 -->
+    <div class="foil-crease crease-left"></div>
+    <div class="foil-crease crease-right"></div>
+    <div class="foil-crease crease-center"></div>
+
+    <!-- 上下の封口 -->
+    <div class="pack-heat pack-top"></div>
+    <div class="pack-heat pack-bottom"></div>
+
+    <!-- パックの表面デザイン -->
+    <div class="pack-copy">
+
+      <small>キブントリップ</small>
+
+      <strong>
+        気分転換<br>
+        パック
+      </strong>
+
+      <span id="pack-region">東区</span>
+
+    </div>
+
+    <!-- 撕開部分 -->
+    <div class="pack-seal" id="pack-seal"></div>
+    <div class="pack-cut"></div>
+
+  </div>
+
+  <!-- 切り込み -->
+  <div class="tear-notch" aria-hidden="true"></div>
+
+  <!-- 曲がる金属フィルム -->
+  <svg
+    id="ribbon"
+    class="ribbon"
+    viewBox="0 0 360 120"
+    aria-hidden="true"
+  >
+
+    <defs>
+
+      <linearGradient
+        id="metal"
+        x1="0"
+        y1="0"
+        x2="0"
+        y2="1"
+      >
+
+        <stop offset="0" stop-color="#f4f7f0"/>
+
+        <stop offset=".23" stop-color="#c2cfc1"/>
+
+        <stop offset=".46" stop-color="#60786a"/>
+
+        <stop offset=".7" stop-color="#d6ded0"/>
+
+        <stop offset="1" stop-color="#354e42"/>
+
+      </linearGradient>
+
+    </defs>
+
+    <!-- 影 -->
+    <path
+      id="ribbon-shadow"
+      fill="#102318"
+      opacity=".25"
+    />
+
+    <!-- フィルム本体 -->
+    <path
+      id="ribbon-body"
+      fill="url(#metal)"
+      stroke="#637969"
+      stroke-width=".7"
+    />
+
+    <!-- 折り目の影 -->
+    <path
+      id="ribbon-fold"
+      fill="#1f3e2e"
+      opacity=".42"
+    />
+
+    <!-- 折り目の光 -->
+    <path
+      id="ribbon-light"
+      fill="none"
+      stroke="#f5faf3"
+      stroke-opacity=".82"
+      stroke-width="1.4"
+    />
+
+  </svg>
+
+  <!-- 封を引くつまみ -->
+  <div
+    id="grip"
+    class="grip"
+    role="button"
+    tabindex="0"
+    aria-label="右へ最後まで引いて開ける"
+  >
+    引く →
+  </div>
+
+</div>
+
+    <p class="pack-tip" id="tip">
+      つまみを右へ引いて開けよう。
+    </p>
+
+  </div>
+  <!-- card-stage 終了 -->
+
+  <div class="card-controls">
+
+    <button type="button"
+            id="draw"
+            class="button-dark draw-button">
+      <span id="draw-label">パックを開ける</span>
+      <span>→</span>
+    </button>
+
+    <p id="status"
+       class="card-status"
+       role="status"
+       aria-live="polite"></p>
+
+    <details id="conditions" class="conditions">
+      <summary>条件を選ぶ（任意）</summary>
+
+      <div class="condition-grid">
+
+      <label>
+  今の気分
+  <select id="mood">
+    <option value="any">指定しない</option>
+    <option value="relax">リラックスしたい</option>
+    <option value="energy">気分を変えたい</option>
+    <option value="focus">静かに過ごしたい</option>
+  </select>
+</label>
+
+<label>
+  徒歩時間（目安）
+  <select id="minutes">
+    <option value="any">指定しない</option>
+    <option value="10">10分以内</option>
+    <option value="20">20分以内</option>
+    <option value="30">30分以内</option>
+    <option value="over30">30分以上</option>
+  </select>
+</label>
+
+      </div>
+    </details>
+
+    <button type="button"
+            id="sound"
+            class="sound-toggle"
+            aria-pressed="true">
+      音：あり
+    </button>
+
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <span>キブントリップ</span>
+  <span>九産大周辺から、少しずつ。</span>
+</footer>
+
+<script src="spots.js"></script>
+<script src="card-animation.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1537 @@
+
+/* CARDページ専用 */
+
+.card-page { max-width: 900px; }
+.card-page .page-head { margin-bottom: 0; }
+
+.card-page .page-head h1 {
+  font-size: clamp(35px, 5vw, 50px);
+  margin-bottom: 10px;
+}
+
+.card-page .page-head .lead { margin: 0; }
+
+/* 舞台 */
+
+.card-stage {
+  position: relative;
+  width: min(540px, 100%);
+  min-height: 540px;
+  margin: 0 auto;
+  perspective: 1400px;
+  isolation: isolate;
+  overflow: clip;
+}
+
+/* 金属卡包 */
+
+.booster {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 110px;
+  width: 256px;
+  height: 348px;
+  transform: translateX(-50%) rotate(-1.4deg);
+  transform-origin: center 65%;
+  filter: drop-shadow(0 15px 14px #18261a2d);
+}
+
+.booster.idle {
+  animation: floatpack 3.5s ease-in-out infinite;
+}
+
+@keyframes floatpack {
+  50% {
+    transform:
+      translateX(-50%)
+      translateY(-5px)
+      rotate(-.7deg);
+  }
+}
+
+/* 金属包装 */
+
+.pack-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+
+  background: linear-gradient(
+    110deg,
+    #425d4d,
+    #738777 12%,
+    #385244 26%,
+    #435e4f 49%,
+    #6a816f 54%,
+    #324c40 73%,
+    #627968
+  );
+
+  border-inline: 1px solid #62796b;
+
+  clip-path: polygon(
+    0 2%, 5% 0, 10% 2%, 15% 0,
+    20% 2%, 25% 0, 30% 2%, 35% 0,
+    40% 2%, 45% 0, 50% 2%, 55% 0,
+    60% 2%, 65% 0, 70% 2%, 75% 0,
+    80% 2%, 85% 0, 90% 2%, 95% 0,
+    100% 2%, 100% 98%,
+    95% 100%, 90% 98%, 85% 100%,
+    80% 98%, 75% 100%, 70% 98%,
+    65% 100%, 60% 98%, 55% 100%,
+    50% 98%, 45% 100%, 40% 98%,
+    35% 100%, 30% 98%, 25% 100%,
+    20% 98%, 15% 100%, 10% 98%,
+    5% 100%, 0 98%
+  );
+}
+
+.pack-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: linear-gradient(
+    115deg,
+    transparent 22%,
+    #ffffff26 33%,
+    transparent 43%,
+    transparent 75%,
+    #ffffff22 85%,
+    transparent 94%
+  );
+}
+
+/* 上下的压封 */
+
+.pack-heat {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 34px;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #ecf0e16a 0 1px,
+      #1c37286a 2px 3px,
+      transparent 4px 8px
+    ),
+    linear-gradient(
+      #6c8171,
+      #b0c0ae 50%,
+      #4b6855
+    );
+}
+
+.pack-top { top: 0; height: 51px; }
+
+.pack-bottom {
+  bottom: 0;
+  transform: rotate(180deg);
+}
+
+/* 简约卡包封面 */
+
+.pack-copy {
+  position: absolute;
+  inset: 102px 25px 46px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  color: #fff;
+  text-shadow: 0 1px 2px #13251a70;
+}
+
+.pack-copy small {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pack-copy strong {
+  font-size: 29px;
+  font-weight: 800;
+  line-height: 1.55;
+}
+
+.pack-copy span {
+  width: 100%;
+  border-top: 1px solid #f1f4ed94;
+  padding-top: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* 撕开的封口 */
+
+.pack-seal {
+  position: absolute;
+  z-index: 3;
+  top: 8px;
+  left: 0;
+  right: 0;
+  height: 56px;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #dfe9db65 0 1px,
+      #1d3d2c7a 2px 3px,
+      transparent 5px 9px
+    ),
+    linear-gradient(
+      110deg,
+      #778e7b,
+      #bdcdbc 27%,
+      #607968 53%,
+      #b4c9b5 74%,
+      #5b7360
+    );
+
+  clip-path: inset(
+    0 0 0 calc(var(--pull) * 100%)
+  );
+}
+
+.pack-cut {
+  position: absolute;
+  top: 58px;
+  left: 0;
+  width: calc(var(--pull) * 100%);
+  height: 7px;
+
+  background: linear-gradient(
+    #b3c4b6,
+    #091e14 55%,
+    #748d7c
+  );
+
+  clip-path: polygon(
+    0 45%, 15% 0, 30% 80%,
+    45% 5%, 60% 80%, 75% 0,
+    90% 60%, 100% 25%,
+    100% 100%, 0 100%
+  );
+}
+
+/* 卡片出口 */
+
+.pack-mouth {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  top: 62px;
+  height: 15px;
+
+  background: linear-gradient(
+    #0a1d13,
+    #294b34 50%,
+    #bdccbc66
+  );
+
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+.booster.opened .pack-face {
+  clip-path: polygon(
+    0 18.7%, 5% 18.1%,
+    10% 18.8%, 15% 18.3%,
+    20% 19%, 25% 18.2%,
+    30% 18.7%, 35% 18%,
+    40% 18.8%, 45% 18.4%,
+    50% 19%, 55% 18.1%,
+    60% 18.7%, 65% 18.3%,
+    70% 18.9%, 75% 18.1%,
+    80% 18.7%, 85% 18.3%,
+    90% 19%, 95% 18.2%,
+    100% 18.7%,
+
+    100% 98%,
+    95% 100%, 90% 98%,
+    85% 100%, 80% 98%,
+    75% 100%, 70% 98%,
+    65% 100%, 60% 98%,
+    55% 100%, 50% 98%,
+    45% 100%, 40% 98%,
+    35% 100%, 30% 98%,
+    25% 100%, 20% 98%,
+    15% 100%, 10% 98%,
+    5% 100%, 0 98%
+  );
+}
+
+
+.booster.opened .pack-mouth { opacity: 1; }
+.booster.opened .pack-seal { display: none; }
+
+/* 可弯曲金属封条 */
+
+.ribbon {
+  position: absolute;
+  z-index: 8;
+  left: -12px;
+  top: 1px;
+  width: 360px;
+  height: 120px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.grip {
+  position: absolute;
+  z-index: 9;
+  top: 15px;
+  left: -20px;
+
+  width: 64px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+
+  background: linear-gradient(
+    125deg,
+    #eaf3e8,
+    #abc2ae 63%,
+    #e7f0e6
+  );
+
+  border: 1px solid #abc1ae;
+  color: #193e28;
+
+  clip-path: polygon(
+    0 15%, 77% 15%, 100% 50%,
+    77% 85%, 0 85%
+  );
+
+  font-size: 12px;
+  font-weight: 800;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.booster.opened .grip { visibility: hidden; }
+
+.pack-tip {
+  position: absolute;
+  top: 485px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: #6b756c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* 卡片在卡包背后 */
+
+.reveal-card {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 50%;
+  width: min(390px, 96%);
+  transform-origin: 50% 0;
+
+  transform:
+    translate(-50%, 180px)
+    scale(.54)
+    rotateY(0deg);
+
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* 卡片正反面 */
+
+.card-front,
+.card-back {
+  background: #fff;
+  border: 1px solid #cdd3ca;
+  box-shadow: 0 14px 28px #111d151e;
+  backface-visibility: hidden;
+}
+
+.card-front {
+  position: relative;
+  padding: 13px;
+}
+
+.card-back {
+  position: absolute;
+  inset: 0;
+  background: #e3ebe5;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  text-align: center;
+}
+
+.card-back small {
+  font-size: 13px;
+  color: #627568;
+}
+
+.card-back span {
+  font: 70px Georgia, serif;
+  color: #506c56;
+}
+
+.card-back strong { font-size: 23px; }
+
+.reveal-card[data-side="back"] .card-front {
+  visibility: hidden;
+}
+
+.reveal-card[data-side="front"] .card-back {
+  visibility: hidden;
+}
+
+/* 地点照片 */
+
+.place-photo {
+  height: 184px;
+  background: #e9eee8;
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.place-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.place-photo img[hidden] { display: none; }
+
+.place-icon { font-size: 65px; }
+
+.place-photo small {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  font-size: 11px;
+  padding: 4px 7px;
+  background: #fff;
+  color: #68756a;
+}
+
+/* 地点卡片文字 */
+
+.place-info { padding: 17px 7px 6px; }
+
+.place-meta {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  color: #667067;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.place-info h2 {
+  font-size: 26px;
+  font-weight: 800;
+  margin: 12px 0 10px;
+  overflow-wrap: anywhere;
+}
+
+.place-info > p {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.9;
+  color: #505b52;
+  margin-bottom: 15px;
+}
+
+.mission {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+}
+
+.mission strong { font-size: 13px; }
+
+.mission p {
+  font-size: 14px;
+  margin: 8px 0 0;
+}
+
+.result-map {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 15px 2px 4px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* 抽卡完成 */
+
+.card-stage[data-state="done"] .booster {
+  visibility: hidden;
+}
+
+.card-stage[data-state="done"] .reveal-card {
+  opacity: 1;
+  transform:
+    translate(-50%, 15px)
+    scale(1)
+    rotateY(0);
+  pointer-events: auto;
+}
+
+.card-stage[data-state="opening"] .pack-tip,
+.card-stage[data-state="done"] .pack-tip {
+  visibility: hidden;
+}
+
+/* 操作区域 */
+
+.card-controls {
+  max-width: 390px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.draw-button {
+  width: 100%;
+  font-size: 16px;
+}
+
+.card-status {
+  min-height: 24px;
+  margin: 12px 0;
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.conditions {
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.conditions summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 15px 3px;
+  font-weight: 800;
+  display: flex;
+  justify-content: space-between;
+}
+
+.conditions summary::-webkit-details-marker {
+  display: none;
+}
+
+.conditions summary::after { content: "＋"; }
+
+.conditions[open] summary::after { content: "－"; }
+
+.condition-grid {
+  display: grid;
+  gap: 12px;
+  padding: 0 3px 13px;
+}
+
+.condition-grid label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.condition-grid select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid #bac4b9;
+  background: #fff;
+  border-radius: 0;
+}
+
+.conditions .site-note {
+  padding: 0 3px 12px;
+}
+
+.sound-toggle {
+  margin: 15px 0 0;
+  border: 0;
+  background: none;
+  color: #6d776f;
+  font-size: 12px;
+  text-decoration: underline;
+}
+
+.card-disclaimer {
+  text-align: center;
+  margin-top: 40px;
+}
+
+/* 手机 */
+
+@media (max-width: 600px) {
+  .card-stage { min-height: 520px; }
+
+  .booster {
+    width: 238px;
+    height: 333px;
+  }
+
+  .pack-copy { inset: 95px 23px 44px; }
+  .pack-copy strong { font-size: 26px; }
+  .pack-tip { top: 470px; }
+  .place-photo { height: 166px; }
+  .place-info h2 { font-size: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booster.idle { animation: none; }
+}
+
+/* =========================================
+   カードパックのデザイン調整
+   包装の質感・折り目・封口
+========================================= */
+
+
+/* 地域別のパックカラー */
+
+.booster {
+  --pack-dark: #243c60;
+  --pack-main: #284f91;
+  --pack-light: #b6cbea;
+}
+
+/* 博多区 */
+.booster[data-region="博多区"] {
+  --pack-dark: #672c38;
+  --pack-main: #a74650;
+  --pack-light: #eac1c6;
+}
+
+/* 中央区 */
+.booster[data-region="中央区"] {
+  --pack-dark: #41305e;
+  --pack-main: #68508f;
+  --pack-light: #d6c7eb;
+}
+
+/* 南区 */
+.booster[data-region="南区"] {
+  --pack-dark: #784332;
+  --pack-main: #b46a50;
+  --pack-light: #f1ccbc;
+}
+
+/* 城南区 */
+.booster[data-region="城南区"] {
+  --pack-dark: #364153;
+  --pack-main: #59677f;
+  --pack-light: #ccd6e5;
+}
+
+/* 早良区 */
+.booster[data-region="早良区"] {
+  --pack-dark: #204b60;
+  --pack-main: #326f85;
+  --pack-light: #b7dce5;
+}
+
+/* 西区 */
+.booster[data-region="西区"] {
+  --pack-dark: #75405c;
+  --pack-main: #ad6688;
+  --pack-light: #f1cedf;
+}
+
+/* 市外 */
+.booster[data-region="市外"] {
+  --pack-dark: #292c35;
+  --pack-main: #41444e;
+  --pack-light: #c9ccd4;
+}
+
+/* 金属包装の表面 */
+
+.pack-face {
+  transition: clip-path .35s cubic-bezier(.2, .65, .2, 1);
+
+  background:
+    radial-gradient(
+      ellipse at 72% 42%,
+      #ffffff18,
+      transparent 55%
+    ),
+
+    linear-gradient(
+      91deg,
+      var(--pack-dark) 0%,
+      var(--pack-light) 4%,
+      var(--pack-main) 10%,
+      var(--pack-dark) 29%,
+      var(--pack-main) 52%,
+      color-mix(in srgb, var(--pack-main), white 25%) 58%,
+      var(--pack-main) 65%,
+      var(--pack-main) 90%,
+      var(--pack-light) 97%,
+      var(--pack-dark) 100%
+    );
+
+  box-shadow:
+    inset 7px 0 10px #00000033,
+    inset -7px 0 12px #0000003c,
+    inset 0 0 2px #ffffff33;
+}
+
+/* 控えめな金属の反射 */
+
+.pack-face::before {
+  z-index: 1;
+
+  background:
+    linear-gradient(
+      116deg,
+      transparent 22%,
+      #ffffff1c 31%,
+      transparent 37%,
+      transparent 69%,
+      #ffffff33 77%,
+      transparent 85%
+    ),
+
+    linear-gradient(
+      176deg,
+      #ffffff12,
+      transparent 40%,
+      #00000029 92%
+    );
+}
+
+
+/* =========================================
+   ブルー・シルバーのパックカラー
+========================================= */
+
+#pack {
+  --pack-dark: #243c60;
+  --pack-main: #284f91;
+  --pack-light: #b6cbea;
+  filter: drop-shadow(0 15px 14px #182b462d);
+}
+
+/* 包装の表面 */
+
+#pack .pack-face {
+  border-color: #59769e;
+}
+
+/* 上下の圧着部分 */
+
+#pack .pack-heat {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #f0f5ff4d 0 1px,
+      #233c6236 1px 3px,
+      transparent 3px 6px
+    ),
+    linear-gradient(
+      180deg,
+      #859bb9 0%,
+      #d1dceb 17%,
+      #647d9f 36%,
+      #a2b6d1 72%,
+      #334f76 100%
+    );
+
+  box-shadow:
+    inset 0 2px 2px #edf4ff99,
+    inset 0 -3px 5px #14253e99;
+}
+
+/* 開封前の封口 */
+
+#pack .pack-seal {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #ffffff4a 0 1px,
+      #192f5653 1px 3px,
+      transparent 3px 7px
+    ),
+    linear-gradient(
+      108deg,
+      #7e95b5,
+      #d5dfed 24%,
+      #6883a8 49%,
+      #becfe5 71%,
+      #536e96
+    );
+
+  box-shadow:
+    inset 0 -2px 2px #14253e90;
+}
+
+/* 引き手 */
+
+#grip {
+  background: linear-gradient(
+    120deg,
+    #f4f7fc,
+    #b5c7df 58%,
+    #e5edf8
+  );
+
+  color: #243c60;
+  border-color: #a8bddb;
+  box-shadow: 0 1px 4px #14253e33;
+}
+
+/* 左右の封辺 */
+
+.foil-left {
+  background: linear-gradient(
+    90deg,
+    #091a32aa,
+    #b3c7e032 27%,
+    #5b799f36 50%,
+    transparent
+  );
+
+  border-right-color: #d4e3ff24;
+}
+
+.foil-right {
+  background: linear-gradient(
+    270deg,
+    #07172f90,
+    #c6d8ef55 29%,
+    #627d9f40 56%,
+    transparent
+  );
+
+  border-left-color: #d4e3ff33;
+}
+
+/* 包装の折り目 */
+
+.crease-left,
+.crease-right {
+  background: linear-gradient(
+    90deg,
+    #e7efff85,
+    transparent
+  );
+
+  box-shadow: 0 2px 2px #14253e38;
+}
+
+.crease-center {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #c7dbff55,
+    transparent
+  );
+}
+
+/* 開封部分 */
+
+#pack .pack-cut {
+  background: linear-gradient(
+    #b6cbea,
+    #14253e 55%,
+    #7187a6
+  );
+}
+
+#pack .pack-mouth {
+  background: linear-gradient(
+    #101d30,
+    #243c60 44%,
+    #b6cbea67 85%,
+    transparent
+  );
+}
+
+/* 金属フィルム */
+
+#metal stop:nth-child(1) {
+  stop-color: #f4f6fa;
+}
+
+#metal stop:nth-child(2) {
+  stop-color: #7187a6;
+}
+
+#metal stop:nth-child(3) {
+  stop-color: #284f91;
+}
+
+#metal stop:nth-child(4) {
+  stop-color: #b6cbea;
+}
+
+#metal stop:nth-child(5) {
+  stop-color: #243c60;
+}
+
+#ribbon-body {
+  fill: url(#metal);
+  stroke: #7187a6;
+}
+
+#ribbon-fold {
+  fill: #243c60;
+}
+
+#ribbon-shadow {
+  fill: #14253e;
+}
+
+#ribbon-light {
+  stroke: #ffffff;
+}
+
+/* パックの文字 */
+
+.pack-copy {
+  text-shadow: 0 1px 2px #14253e90;
+}
+
+.pack-copy small,
+.pack-copy span {
+  color: #edf2fa;
+}
+
+.pack-copy span {
+  border-color: #dce6f585;
+}
+
+.tear-notch {
+  background: var(--paper);
+}
+
+/* カードの裏面 */
+
+.card-back {
+  background: #e1e9f5;
+}
+
+.card-back small {
+  color: #62738c;
+}
+
+.card-back span {
+  color: #284f91;
+}
+
+.card-front,
+.card-back {
+  border-color: #c5cfdd;
+  box-shadow: 0 14px 28px #14253e1e;
+}
+
+.place-photo {
+  background: #e8edf5;
+}
+
+/* 地域別のカードカラー */
+
+#revealCard #spot-area {
+  background: var(--region-color, #284f91);
+  color: #ffffff;
+  padding: 3px 10px;
+  border-radius: 3px;
+}
+
+#revealCard #spot-name,
+#revealCard #spot-category {
+  color: var(--region-color, #284f91);
+}
+
+.result-map {
+  color: var(--region-color, #284f91);
+}
+
+/* その他のカラー */
+
+.pack-tip,
+.place-photo small,
+.place-meta,
+.sound-toggle {
+  color: #626e80;
+}
+
+.place-info > p {
+  color: #505e70;
+}
+
+.condition-grid select {
+  border-color: #c5cfdd;
+}
+
+/* 細かい表面の質感 */
+
+.pack-face::after {
+  content: "";
+
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #ffffff08 0 1px,
+      transparent 1px 16px
+    );
+
+  pointer-events: none;
+}
+
+/* =========================================
+   両側の封辺
+========================================= */
+
+.foil-side {
+  position: absolute;
+  z-index: 2;
+
+  top: 38px;
+  bottom: 31px;
+  width: 11px;
+
+  pointer-events: none;
+}
+
+/* 左側 */
+
+.foil-left {
+  left: 0;
+
+  background: linear-gradient(
+    90deg,
+    #091d14aa,
+    #b3c7b032 27%,
+    #5b796736 50%,
+    transparent
+  );
+
+  border-right: 1px solid #d4e3cc24;
+}
+
+/* 右側 */
+
+.foil-right {
+  right: 0;
+
+  background: linear-gradient(
+    270deg,
+    #07170f90,
+    #c6d8bf55 29%,
+    #627d6640 56%,
+    transparent
+  );
+
+  border-left: 1px solid #d4e3cc33;
+}
+
+/* =========================================
+   包装フィルムの折り目
+========================================= */
+
+.foil-crease {
+  position: absolute;
+  z-index: 2;
+
+  height: 1px;
+  width: 95px;
+
+  pointer-events: none;
+  transform-origin: left center;
+  opacity: .54;
+}
+
+/* 左上の折り目 */
+
+.crease-left {
+  left: -12px;
+  top: 94px;
+
+  transform: rotate(-17deg);
+
+  background: linear-gradient(
+    90deg,
+    #e7f1df85,
+    #ffffff08
+  );
+
+  box-shadow: 0 2px 2px #03180c38;
+}
+
+/* 右下の折り目 */
+
+.crease-right {
+  right: -25px;
+  top: 220px;
+  width: 130px;
+
+  transform: rotate(155deg);
+
+  background: linear-gradient(
+    90deg,
+    #e5eddc83,
+    transparent
+  );
+
+  box-shadow: 0 2px 2px #04150e45;
+}
+
+/* 中央の薄い折り目 */
+
+.crease-center {
+  left: 90px;
+  top: 280px;
+  width: 80px;
+
+  transform: rotate(9deg);
+  opacity: .22;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #c7dbc755,
+    transparent
+  );
+}
+
+/* =========================================
+   上下の圧着部分
+========================================= */
+
+.pack-heat {
+  z-index: 5;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #f0f4e64d 0 1px,
+      #233f2f36 1px 3px,
+      transparent 3px 6px
+    ),
+
+    linear-gradient(
+      180deg,
+      #859a85 0%,
+      #c1cebc 17%,
+      #647d69 36%,
+      #9cb29e 72%,
+      #334f3e 100%
+    );
+
+  box-shadow:
+    inset 0 2px 2px #e7f2e299,
+    inset 0 -3px 5px #061b1099;
+}
+
+.pack-top {
+  height: 50px;
+}
+
+.pack-bottom {
+  height: 33px;
+}
+
+/* =========================================
+   シンプルなパックの文字
+========================================= */
+
+.pack-copy {
+  z-index: 3;
+
+  inset: 115px 25px 50px;
+
+  text-shadow:
+    0 1px 2px #0a1d1290;
+}
+
+.pack-copy small {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .07em;
+
+  color: #eff3e8;
+}
+
+.pack-copy strong {
+  font-family:
+    "Meiryo",
+    "Hiragino Kaku Gothic ProN",
+    sans-serif;
+
+  font-size: 28px;
+  font-weight: 800;
+
+  line-height: 1.44;
+  letter-spacing: .02em;
+
+  color: #fff;
+}
+
+.pack-copy span {
+  border-color: #eef5e085;
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+
+  padding-top: 9px;
+
+  color: #e7eee3;
+}
+
+/* =========================================
+   撕り口と封条
+========================================= */
+
+/* 小さな切り込み */
+
+.tear-notch {
+  position: absolute;
+  z-index: 7;
+
+  top: 43px;
+  left: -2px;
+
+  width: 12px;
+  height: 15px;
+
+  background: #fbfbf9;
+
+  clip-path: polygon(
+    0 0,
+    100% 50%,
+    0 100%
+  );
+
+  pointer-events: none;
+}
+
+/* まだ開いていない封口 */
+
+.pack-seal {
+  z-index: 6;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #f7fff04a 0 1px,
+      #10281953 1px 3px,
+      transparent 3px 7px
+    ),
+
+    linear-gradient(
+      108deg,
+      #7e9580,
+      #cfddcc 24%,
+      #68836e 49%,
+      #becfba 71%,
+      #5b7561
+    );
+
+  box-shadow:
+    inset 0 -2px 2px #132c1c90;
+}
+
+/* 撕った境界線 */
+
+.pack-cut {
+  z-index: 7;
+}
+
+/* パックの出口 */
+
+.pack-mouth {
+  top: 62px;
+  height: 14px;
+
+  background: linear-gradient(
+    #04130c,
+    #203e2a 44%,
+    #b0c6aa67 85%,
+    transparent
+  );
+}
+
+/* 開封後の上端 */
+
+.booster.opened .pack-face {
+  clip-path: polygon(
+    0 18.7%,
+    8% 18.2%,
+    17% 18.8%,
+    25% 18.1%,
+    34% 18.7%,
+    43% 18.3%,
+    53% 18.8%,
+    62% 18.2%,
+    71% 18.6%,
+    80% 18.1%,
+    90% 18.8%,
+    100% 18.4%,
+    100% 100%,
+    0 100%
+  );
+}
+
+/* 引く部分 */
+
+.grip {
+  width: 60px;
+  height: 47px;
+
+  font-size: 11px;
+  color: #243d2d;
+
+  background: linear-gradient(
+    120deg,
+    #f4f6f0,
+    #becfbd 58%,
+    #e5eee3
+  );
+
+  border-color: #c7d3c4;
+
+  box-shadow:
+    0 1px 4px #091e1333;
+}
+
+/* =========================================
+   スマートフォン
+========================================= */
+
+@media (max-width: 600px) {
+
+  .booster {
+    width: 238px;
+    height: 333px;
+  }
+
+  .pack-copy {
+    inset: 109px 23px 45px;
+  }
+
+  .pack-copy strong {
+    font-size: 26px;
+  }
+
+}
+/* 開封フィルムのカラー */
+
+#metal stop:nth-child(1) {
+  stop-color: #f4f6fa;
+}
+
+#metal stop:nth-child(2) {
+  stop-color: var(--pack-light);
+}
+
+#metal stop:nth-child(3) {
+  stop-color: var(--pack-main);
+}
+
+#metal stop:nth-child(4) {
+  stop-color: var(--pack-light);
+}
+
+#metal stop:nth-child(5) {
+  stop-color: var(--pack-dark);
+}
+
+#ribbon-body {
+  stroke: var(--pack-main);
+}
+
+#ribbon-fold {
+  fill: var(--pack-dark);
+}
+
+#ribbon-shadow {
+  fill: var(--pack-dark);
+}
+
+#ribbon-light {
+  stroke: #ffffff;
+}
+/* パックカラーの最終調整 */
+
+.booster .pack-face {
+  background:
+    radial-gradient(
+      ellipse at 72% 42%,
+      #ffffff18,
+      transparent 55%
+    ),
+    linear-gradient(
+      91deg,
+      var(--pack-dark, #243c60) 0%,
+      var(--pack-light, #b6cbea) 4%,
+      var(--pack-main, #284f91) 10%,
+      var(--pack-dark, #243c60) 29%,
+      var(--pack-main, #284f91) 52%,
+      #597db7 58%,
+      var(--pack-main, #284f91) 65%,
+      var(--pack-main, #284f91) 90%,
+      var(--pack-light, #b6cbea) 97%,
+      var(--pack-dark, #243c60) 100%
+    ) !important;
+}
+/* パックの基本カラー */
+
+#pack {
+  --pack-dark: #243c60;
+  --pack-main: #284f91;
+  --pack-light: #b6cbea;
+}
+
+#pack .pack-face {
+  background:
+    radial-gradient(
+      ellipse at 72% 42%,
+      #ffffff18,
+      transparent 55%
+    ),
+    linear-gradient(
+      91deg,
+      #243c60 0%,
+      #b6cbea 4%,
+      #284f91 10%,
+      #243c60 29%,
+      #284f91 52%,
+      #597db7 58%,
+      #284f91 65%,
+      #284f91 90%,
+      #b6cbea 97%,
+      #243c60 100%
+    ) !important;
+}
+
+/* 地域別のカードカラー */
+
+#revealCard #spot-area {
+  background: var(--region-color, #284f91);
+  color: #ffffff;
+  padding: 3px 10px;
+  border-radius: 3px;
+}
+
+#revealCard #spot-name {
+  color: var(--region-color, #284f91);
+}
+
+#revealCard #spot-category {
+  color: var(--region-color, #284f91);
+}
+/* 上下の金属包装 */
+#pack .pack-heat,
+#pack .pack-seal {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #e1eaff80 0 1px,
+      #192f5666 2px 3px,
+      transparent 4px 8px
+    ),
+    linear-gradient(
+      110deg,
+      #7187a6,
+      #d1dbea 27%,
+      #8da4c4 53%,
+      #c2d0e5 74%,
+      #536e96
+    ) !important;
+}
+
+/* 引き手 */
+#pack .grip {
+  background: linear-gradient(
+    125deg,
+    #edf2fa,
+    #a8bddb 63%,
+    #e7eef8
+  ) !important;
+
+  border-color: #a8bddb;
+  color: #243c60;
+}
+
+/* 包装の側面 */
+#pack .pack-face {
+  border-color: #59769e;
+}
+
+/* 開封部分 */
+#pack .pack-cut {
+  background: linear-gradient(
+    #b6cbea,
+    #14253e 55%,
+    #7187a6
+  );
+}
+
+#pack .pack-mouth {
+  background: linear-gradient(
+    #101d30,
+    #243c60 50%,
+    #b6cbea66
+  );
+}
+
+/* 引き裂く金属フィルム */
+#pack #metal stop:nth-child(1) {
+  stop-color: #edf2fa;
+}
+
+#pack #metal stop:nth-child(2) {
+  stop-color: #7187a6;
+}
+
+#pack #metal stop:nth-child(3) {
+  stop-color: #c2d0e5;
+}
+
+#pack #metal stop:nth-child(4) {
+  stop-color: #243c60;
+}
+
+#pack #ribbon-body {
+  fill: url(#metal);
+  stroke: #7187a6;
+}
+
+#pack #ribbon-fold {
+  fill: #243c60;
+}
+
+#pack #ribbon-shadow {
+  fill: #14253e;
+}
